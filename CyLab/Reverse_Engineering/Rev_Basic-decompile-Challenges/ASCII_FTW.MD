@@ -121,7 +121,7 @@ Flag: academy{ASCII_IS_EASY_6A73FC58}
 
 `for _, val in entries` iterates over each sorted (offset_int, byte_int) tuple, using _ as a throwaway variable for the offset_int since only val (the byte integer) is needed to print the flag. 
 
-## 5. Learning
+### 5. Learning
 1. A flag can be built on the stack one byte at a time, so 'strings' may find nothing.
 2. Constants in disassembly are hex.
 3. I learned what stack canary instructions ('fs:0x28') are.
