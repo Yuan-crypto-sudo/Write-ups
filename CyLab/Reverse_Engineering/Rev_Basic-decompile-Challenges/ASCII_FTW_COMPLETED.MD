@@ -1,4 +1,4 @@
-# <ascii-FTW> — Reversing
+# ASCII FTW — Reverse Engineering [Easy]
 
 > Flag: <academy{ASCII_IS_EASY_6A73FC58}>
 
