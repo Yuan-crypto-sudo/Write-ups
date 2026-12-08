@@ -9,7 +9,7 @@ This program has constructed the flag using hex ASCII values. Identify the flag 
 Hint:
 The combined range of hex-ASCII for English alphabets and numerical digits is from 30 to 7A. Online hex-ASCII converters can be helpful.
 
-### 1. Analysis
+### 1. Static Analysis
 
 The challenge gives an ELF binary, 'asciiFTW', with no source code.
 
@@ -18,8 +18,6 @@ $ ./asciiftw
 The flag starts with 61
 ```
 61 is the hex ASCII value of 'a', and the first letter of the flag. It doesn't ask for an input, much less a password, so the flag must be in the binary.
-
-### 2. Static Analysis
 
 ```bash
 $ objdump -d -M intel --disassemble=main asciiftw
@@ -45,7 +43,7 @@ The `fs:0x28` instructions before and after `main` are the stack canary from the
 Now that we found the `array` buffer, we can convert these bytes into their ASCII character values, either manually, in GDB, or in a script.
 
 
-## 3. Dynamic Analysis   
+## 2. Dynamic Analysis   
 
 ```gdb
 gef➤  gdb asciiftw
@@ -77,7 +75,7 @@ gef➤  x/31xb $rbp-0x30
 ```
 This displays 31 consecutive bytes in hex format to allow comparison with the string ASCII values.
 
-### 4. Script and Explanation
+### 3. Script and Explanation
 
 ```python
 import re
@@ -131,7 +129,7 @@ Bytes: 31
 Flag: academy{ASCII_IS_EASY_6A73FC58}
 ```
 
-### 5. Learning
+### 4. Learning
 1. A flag can be built on the stack one byte at a time, so 'strings' may find nothing.
 2. Constants in disassembly are hex.
 3. I learned what stack canary instructions ('fs:0x28') are.
