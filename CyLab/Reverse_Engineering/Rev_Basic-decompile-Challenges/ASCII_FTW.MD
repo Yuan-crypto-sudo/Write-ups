@@ -98,9 +98,6 @@ print("Flag:", "".join(chr(val) for _, val in entries))
 ```
 ```bash
 $ python3 hex-to-char.py main.asm
-
-Bytes: 31
-Flag: academy{ASCII_IS_EASY_6A73FC58}
 ```
 
 `sys.argv` is a list of strings passed when we launch Python. `argv[0]` is the script filename (decode_flag.py), and `sys.argv[1]` is the first argument after it (main.asm).
@@ -120,6 +117,19 @@ Flag: academy{ASCII_IS_EASY_6A73FC58}
 `reverse=True` sorts from largest offset to smallest offset (0x30 down to 0x12), because the stack addresses grow downward from rbp, like how `rbp-0x30` is at a lower memory address than `rbp-0x2f`.
 
 `for _, val in entries` iterates over each sorted (offset_int, byte_int) tuple, using _ as a throwaway variable for the offset_int since only val (the byte integer) is needed to print the flag. 
+
+Before executing thing script, we first have to extract the assembly function `main` from the file, so our script would only refer to that part of the disassembly and not get confused with similar instructions in the other fucntions.
+```bash
+objdump -d -M intel --disassemble=main asciiftw > main.asm
+```
+
+Finally, we can execute our python script and the newly created `main.asm`:
+```bash
+$ python3 hex-to-char.py main.asm
+
+Bytes: 31
+Flag: academy{ASCII_IS_EASY_6A73FC58}
+```
 
 ### 5. Learning
 1. A flag can be built on the stack one byte at a time, so 'strings' may find nothing.
