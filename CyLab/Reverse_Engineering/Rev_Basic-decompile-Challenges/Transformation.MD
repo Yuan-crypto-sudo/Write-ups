@@ -39,7 +39,7 @@ The continuous pattern of e# 8# a# indicates a 3-byte UTF-8 encoding.
 The '...........' means they're non-ASCII bytes.
 To decode the bytes, we would have to convert each byte into its Unicode integer value and reverse the Python logic formula given.
 
-## 2. Dynamic Analysis
+### 2. Dynamic Analysis
 
 This command was used to analyze the Python script made by me, because there is no program given for analysis.
 
